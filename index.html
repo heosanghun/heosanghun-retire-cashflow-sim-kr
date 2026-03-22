@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sovereign Path | 은퇴 현금흐름 시뮬레이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stitch-theme.css">
+</head>
+<body class="sp-app">
+
+<div id="sp-sidebar-backdrop" class="sp-sidebar-backdrop" onclick="closeSpSidebar()" aria-hidden="true"></div>
+<button type="button" class="sp-nav-toggle" id="sp-nav-toggle" onclick="toggleSpSidebar()" aria-label="메뉴 열기">
+  <span class="material-symbols-outlined">menu</span>
+</button>
+
+<aside class="sp-sidebar" id="sp-sidebar" aria-label="주 메뉴">
+  <div class="sp-sidebar-brand">
+    <div class="sp-sidebar-brand-row">
+      <div class="sp-sidebar-logo"><span class="material-symbols-outlined filled">account_balance</span></div>
+      <div class="sp-sidebar-title">Sovereign Path</div>
+    </div>
+    <p class="sp-sidebar-tag">Stoic Wealth · 은퇴 설계</p>
+  </div>
+  <nav class="sp-nav">
+    <button type="button" class="sp-nav-item on" data-tab="basic" onclick="ST('basic',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">edit_note</span><span>기본 설정</span>
+    </button>
+    <button type="button" class="sp-nav-item" data-tab="accts" onclick="ST('accts',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">account_balance_wallet</span><span>자산 / 계좌</span>
+    </button>
+    <button type="button" class="sp-nav-item" data-tab="loans" onclick="ST('loans',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">real_estate_agent</span><span>대출 / 보험</span>
+    </button>
+    <button type="button" class="sp-nav-item" data-tab="sim" onclick="ST('sim',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">query_stats</span><span>시뮬레이션 결과</span>
+    </button>
+    <button type="button" class="sp-nav-item" data-tab="scenario" onclick="ST('scenario',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">stacked_line_chart</span><span>시나리오 비교</span>
+    </button>
+    <button type="button" class="sp-nav-item" data-tab="ai" onclick="ST('ai',null); closeSpSidebar();">
+      <span class="material-symbols-outlined">psychology</span><span>AI 분석 · 챗봇</span>
+    </button>
+  </nav>
+  <div class="sp-sidebar-foot">
+    <button type="button" class="sp-btn-sim" onclick="runSim(); closeSpSidebar();"><span class="material-symbols-outlined filled" style="vertical-align:middle;margin-right:6px;font-size:1.1rem;">calculate</span>시뮬레이션 실행</button>
+  </div>
+</aside>
+
+<div class="sp-shell">
+  <header class="sp-topbar">
+    <div>
+      <div class="sp-topbar-title">The Sovereign Path</div>
+      <div class="sp-topbar-sub">실시간 주가 · 절세 · AI · 주택연금 · Pro v2025</div>
+    </div>
+    <div class="sp-topbar-actions">
+      <select id="aiProv" class="ai-sel" title="AI 제공자"><option value="gemini">Gemini</option><option value="gpt">ChatGPT</option></select>
+      <input type="password" id="aiKey" class="ai-key" placeholder="AI API Key" title="브라우저 직접 호출용">
+      <button type="button" class="btn btn-red btn-sm" onclick="resetAll()">초기화</button>
+      <button type="button" class="btn btn-sec btn-sm" onclick="saveProfile()">저장</button>
+      <button type="button" class="btn btn-sec btn-sm" onclick="G('fin').click()">불러오기</button>
+      <input type="file" id="fin" accept=".json" style="display:none" onchange="loadFile(event)">
+      <button type="button" class="btn btn-sec btn-sm" onclick="doExcel()">엑셀</button>
+      <button type="button" class="btn btn-gold btn-sm" onclick="runSim()">▶ 실행</button>
+    </div>
+  </header>
+
+  <div class="tabs sp-tabs-mobile" id="main-tabs">
+    <button type="button" class="tab on" onclick="ST('basic',this)">기본</button>
+    <button type="button" class="tab" onclick="ST('accts',this)">계좌</button>
+    <button type="button" class="tab" onclick="ST('loans',this)">대출</button>
+    <button type="button" class="tab" onclick="ST('sim',this)">결과</button>
+    <button type="button" class="tab" onclick="ST('scenario',this)">시나리오</button>
+    <button type="button" class="tab" onclick="ST('ai',this)">AI</button>
+  </div>
+
+<div class="main">
+
+<!-- ════ 기본정보 ════ -->
+<div id="tab-basic" class="panel on">
+    <div class="g3">
+      <div class="card" style="border-top:3px solid var(--t1);">
+        <div class="ctitle">👤 개인 정보</div>
+      <div class="g2">
+        <div class="frow"><label class="fl">생년월일</label><input class="fi" id="birthDate" type="date" value="1978-02-25" oninput="onBirth()"><div class="ka" id="ka-age"></div></div>
+        <div class="frow"><label class="fl">현재 나이 <span class="badge">자동계산</span></label><input class="fi mono" id="curAge" type="number" value="47" oninput="onAge()"></div>
+      </div>
+      <div class="frow" style="margin-top: 8px;">
+        <label class="fl" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>은퇴 목표 나이: <strong id="retireAge-val" style="color:var(--goldl); font-size:16px;">60세</strong></span>
+          <span id="ka-retire" style="font-size:12px;color:var(--t2);"></span>
+        </label>
+        <input type="range" id="retireAge" min="45" max="75" value="60" oninput="onRetireAge()" style="margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--t3); margin-top:4px;">
+          <span>45세 (조기은퇴)</span>
+          <span>60세 (법정정년)</span>
+          <span>75세</span>
+        </div>
+      </div>
+      <hr class="d">
+      <div class="g2">
+        <div class="frow"><label class="fl">기대 수명</label><input class="fi mono" id="lifeExp" type="number" value="90"></div>
+        <div class="frow">
+          <label class="fl" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>국민연금 수령 나이</span>
+            <strong id="npAge-val" style="color:var(--goldl); font-size:14px;">65세</strong>
+          </label>
+          <input type="range" id="npAge" min="55" max="70" value="65" oninput="renderNP()" style="margin-top:8px;">
+        </div>
+      </div>
+    </div>
+      <div class="card" style="border-top:3px solid var(--goldl);">
+        <div class="ctitle">💰 소득 정보</div>
+      <div class="al al-i" style="font-size:12px; margin-bottom:12px;">
+        <b style="color:var(--t1)">연봉 (세전 총급여)</b>를 입력하면 월 실수령액이 자동 계산됩니다.<br>
+        <b style="color:var(--t1)">연봉 상승률</b>은 시뮬레이션 전체 기간에 복리 반영됩니다.
+      </div>
+      <div class="frow">
+        <label class="fl">현재 연봉 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+        <input class="fi mono" id="salary" type="number" value="70000000" oninput="onSalary()" style="font-size:16px; font-weight:600; color:var(--goldl);">
+        <div class="ka" id="ka-sal" style="font-size:13px;"></div>
+        <div id="sal-hint" style="font-size:12px;margin-top:8px;background:rgba(255,255,255,0.03);padding:8px;border-radius:4px;border:1px solid var(--bd);"></div>
+      </div>
+      <hr class="d">
+      <div class="g2">
+        <div class="frow">
+          <label class="fl">연봉 상승률 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+          <div style="position:relative; display:flex; align-items:center;">
+            <input class="fi mono" id="salGrowth" type="number" value="3" step="0.5" style="padding-right: 24px;">
+            <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+          </div>
+        </div>
+        <div class="frow">
+          <label class="fl">매월 급여일</label>
+          <div style="position:relative; display:flex; align-items:center;">
+            <input class="fi mono" id="salaryDay" type="number" value="25" min="1" max="31" oninput="onSalaryDay()" style="padding-right: 24px;">
+            <span style="position:absolute; right:12px; color:var(--t3)">일</span>
+          </div>
+          <div class="hint" id="salary-day-hint" style="margin-top: 6px;"></div>
+        </div>
+      </div>
+      <div class="frow" style="margin-top:12px;">
+        <label class="fl" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>연금저축/IRP 세액공제 구간</span>
+          <span id="tax-badge" class="badge" style="background:var(--green);color:#fff">자동</span>
+        </label>
+        <select class="fs" id="taxBracket" onchange="updateTax()">
+          <option value="low">16.5% 적용 (5,500만원 이하)</option>
+          <option value="high" selected>13.2% 적용 (5,500만원 초과)</option>
+        </select>
+        <div class="hint" style="margin-top:6px;">총급여 5,500만원 이하 → 16.5% / 초과 → 13.2%</div>
+      </div>
+      <div class="frow" style="margin-top:16px;">
+        <label class="fl">은퇴 후 기타 소득 <span style="font-size:11px;color:var(--t3);font-weight:400">(월, 원)</span></label>
+        <input class="fi mono" id="retireOther" type="number" value="0" placeholder="예: 국민연금 외 추가 소득" oninput="ka(this,'ka-ro');calcTarget()">
+        <div class="ka" id="ka-ro" style="font-size:12px;"></div>
+      </div>
+    </div>
+      <div class="card" style="border-top:3px solid var(--red);">
+        <div class="ctitle">
+          🛒 지출 및 목표
+        <div class="ctr">
+          <label class="vtog" style="border-radius:var(--radius-sm);">
+            <input type="checkbox" id="expOn" checked onchange="toggleExp(this.checked)" style="display:none">
+            <button class="on" onclick="G('expOn').click();this.classList.toggle('on',G('expOn').checked);this.nextElementSibling.classList.toggle('on',!G('expOn').checked);event.preventDefault()">사용</button>
+            <button onclick="G('expOn').click();this.classList.toggle('on',!G('expOn').checked);this.previousElementSibling.classList.toggle('on',G('expOn').checked);event.preventDefault()">안함</button>
+          </label>
+        </div>
+      </div>
+      <div id="exp-sec">
+        <div class="g2">
+          <div class="frow">
+            <label class="fl">현재 월 생활비 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="mExp" type="number" value="2500000" oninput="ka(this,'ka-me')" style="font-size:15px; font-weight:500;">
+            <div class="ka" id="ka-me"></div>
+          </div>
+          <div class="frow">
+            <label class="fl">은퇴 후 월 생활비 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="rExp" type="number" value="2000000" oninput="ka(this,'ka-re');calcTarget()" style="font-size:15px; font-weight:500;">
+            <div class="ka" id="ka-re"></div>
+          </div>
+        </div>
+        <hr class="d">
+        <div class="g2">
+          <div class="frow">
+            <label class="fl">물가상승률 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+            <div style="position:relative; display:flex; align-items:center;">
+              <input class="fi mono" id="inf" type="number" value="2.5" step="0.5" oninput="calcTarget()" style="padding-right: 24px;">
+              <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+            </div>
+          </div>
+          <div class="frow">
+            <label class="fl">안전인출률 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+            <div style="position:relative; display:flex; align-items:center;">
+              <input class="fi mono" id="sw" type="number" value="4" step="0.5" oninput="calcTarget()" style="padding-right: 24px;">
+              <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="frow" style="margin-top:16px;">
+          <label class="fl">목표 자산 <span style="font-size:11px;color:var(--t3);font-weight:400">(원, 0=자동)</span></label>
+          <input class="fi mono" id="target" type="number" value="0" oninput="ka(this,'ka-tgt');calcTarget()" style="font-size:16px; font-weight:600; color:var(--goldl);">
+          <div class="ka" id="ka-tgt"></div>
+          <div class="hint" id="target-hint" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  <!-- 주택연금 -->
+  <div class="card" style="border-top:3px solid var(--teal);">
+    <div class="ctitle">
+      🏠 주택연금 설정
+      <div class="ctr">
+        <label class="vtog" style="border-radius:var(--radius-sm);">
+          <input type="checkbox" id="hpOn" onchange="toggleHP(this.checked)" style="display:none">
+          <button onclick="G('hpOn').click();this.classList.toggle('on',G('hpOn').checked);this.nextElementSibling.classList.toggle('on',!G('hpOn').checked);event.preventDefault()">사용</button>
+          <button class="on" onclick="G('hpOn').click();this.classList.toggle('on',!G('hpOn').checked);this.previousElementSibling.classList.toggle('on',G('hpOn').checked);event.preventDefault()">안함</button>
+        </label>
+      </div>
+    </div>
+    <div id="hp-sec" style="display:none;">
+      <div class="al al-i" style="font-size:12px;margin-bottom:12px;">
+        💡 주택을 담보로 평생 또는 일정 기간 매달 연금을 수령합니다.<br>
+        수령액은 주택가격 × 보증료율 / 연금현가계수로 자동 산정됩니다.
+      </div>
+      <div class="g3">
+        <div class="frow">
+          <label class="fl">주택 공시가격 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+          <input class="fi mono" id="hpPrice" type="number" value="500000000" oninput="calcHP()" style="font-size:15px; font-weight:500;">
+          <div class="ka" id="ka-hp"></div>
+        </div>
+        <div class="frow">
+          <label class="fl">연금 개시 나이</label>
+          <div style="position:relative; display:flex; align-items:center;">
+            <input class="fi mono" id="hpStartAge" type="number" value="70" min="55" max="84" oninput="calcHP()" style="padding-right: 24px;">
+            <span style="position:absolute; right:12px; color:var(--t3)">세</span>
+          </div>
+          <div class="hint" style="margin-top:6px;">부부 모두 만 55세 이상 (보통 70세 전후 권장)</div>
+        </div>
+        <div class="frow">
+          <label class="fl">지급 방식</label>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <select class="fs" id="hpMode" onchange="calcHP()">
+              <option value="lifetime">종신지급 (평생 동일 금액)</option>
+              <option value="fixed10">확정 10년 혼합 (초기 고액 + 이후 종신)</option>
+              <option value="fixed15">확정 15년 혼합 (초기 고액 + 이후 종신)</option>
+              <option value="loan">대출상환방식 (기존 대출 상환용 일시금 + 잔여 종신연금)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="g2" style="margin-top:16px;">
+        <div id="hp-result" class="al al-s" style="font-size:13px; margin-bottom:0; display:flex; align-items:center; justify-content:center;"></div>
+        <div class="al al-i" style="font-size:11px; color:var(--t2); line-height:1.6; margin-bottom:0;">
+          <b style="color:var(--goldl)">종신지급</b>: 평생 동일 금액 / 배우자 사망 후에도 계속<br>
+          <b style="color:var(--goldl)">확정기간혼합</b>: 정해진 기간은 더 많이 → 이후 종신으로 전환<br>
+          <b style="color:var(--goldl)">대출상환</b>: 기존 대출 상환용 일시금 + 잔여 종신연금
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- 국민연금 -->
+    <div class="card" style="border-top:3px solid var(--blue);">
+      <div class="ctitle">🏛️ 국민연금 수령 시뮬레이션</div>
+      <div class="al al-i" style="font-size:12px;margin-bottom:16px;">
+        💡 <b>국민연금 조기/연기 수령</b><br>
+        <div style="margin-top: 6px; padding-left: 8px; border-left: 2px solid rgba(59,130,246,0.3);">
+          • <b>조기수령</b>(55~64세): 1년 일찍 받을수록 6% 감액 (최대 -30%)<br>
+          • <b>기본수령</b>(65세): 100% 정상 수령<br>
+          • <b>연기수령</b>(66~70세): 1년 늦출수록 7.2% 가산 (최대 +36%)
+        </div>
+        <div style="margin-top: 8px; color:var(--orange);">⚠️ 건강 상태 및 재정 상황에 따라 결정하는 것이 좋습니다.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="frow">
+            <label class="fl">기준 월 수령액 <span style="font-size:11px;color:var(--t3);font-weight:400">(65세 기준, 원)</span></label>
+            <input class="fi mono" id="npBase" type="number" value="1200000" oninput="ka(this,'ka-np');renderNP()" style="font-size:15px; font-weight:500;">
+            <div class="ka" id="ka-np"></div>
+          </div>
+          <div style="margin-top:8px; padding:12px; background:rgba(255,255,255,0.03); border-radius:var(--radius-sm); border:1px solid var(--bd);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:var(--t2); font-size:12px;">조기수령 시 매년</span>
+              <strong style="color:var(--red); font-size:13px;">-6.0%</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--t2); font-size:12px;">연기수령 시 매년</span>
+              <strong style="color:var(--green); font-size:13px;">+7.2%</strong>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;" id="np-grid"></div>
+      </div>
+    </div>
+
+    <!-- 절세 삼총사 안내 -->
+    <div class="card" style="border-color:rgba(16, 185, 129, 0.3);">
+      <div class="ctitle">
+        ⚔️ 절세 삼총사 가이드 — ISA · 연금저축 · IRP
+        <div class="ctr">
+          <button class="btn btn-sec btn-sm" onclick="const d=G('tax-trio-detail');d.style.display=d.style.display==='none'?'block':'none';this.innerHTML=d.style.display==='none'?'자세히 보기 🔽':'숨기기 🔼'">자세히 보기 🔽</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;">
+        <div style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2); border-radius:var(--radius-md); padding:16px; text-align:center; transition:transform 0.2s ease;">
+          <div style="font-size:16px;font-weight:800;color:var(--blue);margin-bottom:8px;">1️⃣ ISA</div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.6">비과세 한도<br><strong style="color:var(--t1)">200~400만</strong><br>만기 시 연금 이전</div>
+        </div>
+        <div style="background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.2); border-radius:var(--radius-md); padding:16px; text-align:center; transition:transform 0.2s ease;">
+          <div style="font-size:16px;font-weight:800;color:var(--purple);margin-bottom:8px;">2️⃣ 연금저축</div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.6">세액공제<br><strong style="color:var(--t1)">연 600만</strong><br>55세 이후 연금 개시</div>
+        </div>
+        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2); border-radius:var(--radius-md); padding:16px; text-align:center; transition:transform 0.2s ease;">
+          <div style="font-size:16px;font-weight:800;color:var(--orange);margin-bottom:8px;">3️⃣ IRP</div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.6">추가 세액공제<br><strong style="color:var(--t1)">연 300만</strong><br>퇴직금 이연 및 운용</div>
+        </div>
+      </div>
+      <div id="tax-trio-detail" style="display:none; animation:fadeIn 0.3s ease;">
+        <div class="al al-i" style="font-size:13px; background:rgba(24,24,27,0.5); border:1px solid var(--bd);">
+          <div style="margin-bottom:12px;">
+            <b style="color:var(--goldl);font-size:14px;">💡 최적 납입 순서</b><br>
+            <div style="margin-top:6px; padding:12px; background:rgba(0,0,0,0.2); border-radius:var(--radius-sm); font-family:'JetBrains Mono',monospace;">
+              ① ISA (연 2천만) ➔ ② 연금저축 (연 600만) ➔ ③ IRP (연 300만)
+            </div>
+          </div>
+          <hr class="d">
+          <div style="margin-bottom:12px;">
+            <b style="color:var(--goldl);font-size:14px;">💰 인출 순서 (세금 0원 먼저!)</b><br>
+            <table style="width:100%; margin-top:8px; font-size:12px; border-collapse:collapse;">
+              <tr>
+                <td style="padding:6px; border-bottom:1px solid var(--bd);"><span style="color:var(--green);font-weight:700;">1. 과세제외 원금</span></td>
+                <td style="padding:6px; border-bottom:1px solid var(--bd); color:var(--t2);">세액공제 미적용 금액</td>
+                <td style="padding:6px; border-bottom:1px solid var(--bd); text-align:right;"><b style="color:var(--green)">비과세</b></td>
+              </tr>
+              <tr>
+                <td style="padding:6px; border-bottom:1px solid var(--bd);"><span style="color:var(--orange);font-weight:700;">2. 이연퇴직소득</span></td>
+                <td style="padding:6px; border-bottom:1px solid var(--bd); color:var(--t2);">퇴직금 이체 원금</td>
+                <td style="padding:6px; border-bottom:1px solid var(--bd); text-align:right;"><b style="color:var(--orange)">퇴직소득세의 60~70%</b></td>
+              </tr>
+              <tr>
+                <td style="padding:6px;"><span style="color:var(--teal);font-weight:700;">3. 세액공제 원금+수익</span></td>
+                <td style="padding:6px; color:var(--t2);">세액공제분 및 운용 수익</td>
+                <td style="padding:6px; text-align:right;"><b style="color:var(--teal)">3.3~5.5% (연금소득세)</b></td>
+              </tr>
+            </table>
+          </div>
+          <hr class="d">
+          <div>
+            <b style="color:var(--red);font-size:14px;">⚠️ 연 1,500만원 초과 수령 시 주의사항</b><br>
+            <div style="margin-top:6px; color:var(--t2);">
+              종합과세(6~45%)와 분리과세(16.5%) 중 유리한 쪽을 선택해야 합니다.<br>
+              <span style="color:var(--t1);font-weight:600;">💡 Tip:</span> ISA에서 수령한 비과세 금액은 1,500만원 한도 계산에서 제외됩니다!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- 퇴직금 -->
+  <div class="card" style="border-top:3px solid var(--orange);">
+    <div class="ctitle">🏛️ 퇴직금 설정 <span class="badge">DB/DC</span></div>
+    <div class="al al-i" style="font-size:12px;margin-bottom:16px;">
+      💡 <b>퇴직금 제도 안내</b><br>
+      <div style="margin-top:6px; margin-bottom:8px; padding-left:8px; border-left:2px solid rgba(59,130,246,0.3);">
+        • <b>DB형 (확정급여)</b>: 퇴직 시 확정된 금액 지급 (마지막 3개월 평균임금 × 근속연수)<br>
+        • <b>DC형 (확정기여)</b>: 매년 연봉의 1/12 적립 + 본인 운용 수익에 따라 금액 결정
+      </div>
+      🏆 <b style="color:var(--goldl)">절세 Tip:</b> 퇴직금을 IRP로 이전 시 퇴직소득세가 이연되어, 연금 수령 시 <b style="color:var(--teal)">세율이 3.3~5.5%로 대폭 절감</b>됩니다. (약 30~40% 절세)
+    </div>
+    <div class="g3">
+      <div>
+        <div class="frow">
+          <label class="fl">퇴직금 유형</label>
+          <select class="fs" id="sevType" onchange="toggleSev()">
+            <option value="DC" selected>DC형 (직접 운용)</option>
+            <option value="DB">DB형 (확정급여)</option>
+            <option value="manual">직접 입력</option>
+          </select>
+        </div>
+        <div id="sec-DB" style="display:none;">
+          <div class="g2">
+            <div class="frow">
+              <label class="fl">현재 근속연수 <span style="font-size:11px;color:var(--t3);font-weight:400">(년)</span></label>
+              <div style="position:relative; display:flex; align-items:center;">
+                <input class="fi mono" id="workYrs" type="number" value="15" oninput="calcDB()" style="padding-right: 24px;">
+                <span style="position:absolute; right:12px; color:var(--t3)">년</span>
+              </div>
+            </div>
+            <div class="frow">
+              <label class="fl">예상 퇴직 연봉 <span style="font-size:11px;color:var(--t3);font-weight:400">(0=자동계산)</span></label>
+              <input class="fi mono" id="dbSal" type="number" value="0" placeholder="0" oninput="calcDB()">
+            </div>
+          </div>
+          <div id="db-res" class="al al-i" style="font-size:12px;"></div>
+        </div>
+        <div id="sec-DC" style="display:none;">
+          <div id="dc-sum" class="al al-s" style="font-size:12px;"></div>
+        </div>
+        <div id="sec-manual" style="display:none;">
+          <div class="frow">
+            <label class="fl">예상 퇴직금 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="manSev" type="number" value="50000000" oninput="ka(this,'ka-msev')">
+            <div class="ka" id="ka-msev"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="frow">
+          <label class="fl">퇴직금 수령 방법</label>
+          <select class="fs" id="sevTarget" onchange="updateSevTargetInfo()">
+            <option value="IRP_RETIRE">✅ 퇴직IRP 이전 (권장) — 세금 30~40% 절감</option>
+            <option value="IRP_ACCUM">적립IRP 이전 — 동일 절세 효과</option>
+            <option value="PENSION_FUND">연금저축펀드 (퇴직IRP 경유 필수)</option>
+            <option value="CASH">💰 현금 수령 — 퇴직소득세 즉시 납부 (손해)</option>
+          </select>
+        </div>
+        <div id="sev-target-info" class="al al-i" style="font-size:12px;margin-top:8px;"></div>
+      </div>
+      <div>
+        <div id="sev-sal-growth-preview" class="al al-i" style="font-size:12px;margin-top:0;"></div>
+        <div class="al al-i" style="font-size:11px;margin-top:8px;">💡 세액공제 환급액 재투자 설정은 <b style="color:var(--goldl)">자산/계좌 탭</b>에서 할 수 있습니다.</div>
+        <input type="hidden" id="divGrowthRate" value="3">
+      </div>
+    </div>
+  </div>
+
+  <!-- DC형 전용 종목 -->
+  <div class="card" id="dc-holdings-card" style="display:none;">
+    <div class="ctitle">
+      📌 DC형 퇴직금 운용
+      <div class="ctr" style="gap:4px;">
+        <button class="btn btn-sm" id="dc-tab-direct" onclick="switchDCTab('direct')" style="background:rgba(16, 185, 129, 0.15);color:var(--goldl);border:1px solid var(--gold);">① 직접 입력</button>
+        <button class="btn btn-sec btn-sm" id="dc-tab-stocks" onclick="switchDCTab('stocks')">② 보유종목</button>
+      </div>
+    </div>
+
+    <!-- ① 직접 입력 모드 -->
+    <div id="dc-mode-direct">
+      <div style="background:rgba(255,255,255,0.02);border-radius:var(--radius-md);border:1px solid var(--bdl);padding:20px;margin-bottom:12px;">
+        <div class="g3">
+          <div class="frow">
+            <label class="fl">현재 DC 잔액 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="dc-direct-bal" type="number" value="0" placeholder="0" oninput="G('ka-dc-bal').textContent=toKor(+this.value);syncDCBalToIRP(+this.value);calcDB()" style="font-size:16px; font-weight:600;">
+            <div class="ka" id="ka-dc-bal">0원</div>
+            <div class="hint">지금까지 누적된 퇴직금액</div>
+          </div>
+          <div class="frow">
+            <label class="fl">예상 연 수익률 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+            <div style="position:relative; display:flex; align-items:center;">
+              <input class="fi mono" id="dc-rr-override" type="number" value="" placeholder="예) 7.0" step="0.5" oninput="calcDB()" style="padding-right: 24px;">
+              <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+            </div>
+            <div class="hint">비워두면 퇴직IRP 수익률이 적용됩니다.</div>
+          </div>
+          <div class="frow">
+            <label class="fl">매월 자동 적립금 <span style="font-size:11px;color:var(--t3);font-weight:400">(법정 연봉 1/12)</span></label>
+            <div style="position:relative;">
+              <input class="fi mono" id="dc-extra-monthly" type="text" readonly style="background:var(--bg2);cursor:not-allowed;color:var(--t2);padding-right:12px;font-weight:600;" placeholder="연봉 입력 시 자동계산">
+              <div id="ka-dc-extra" style="font-size:13px;color:var(--goldl);font-weight:700;margin-top:6px;min-height:18px;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="dc-live-result" class="al al-s" style="margin-top:16px;margin-bottom:0;font-size:13px;"></div>
+      </div>
+    </div>
+
+    <!-- ② 보유종목 모드 -->
+    <div id="dc-mode-stocks" style="display:none; background:rgba(255,255,255,0.02);border-radius:var(--radius-md);border:1px solid var(--bdl);padding:20px;margin-bottom:12px;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="position:relative;">
+          <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--t3);">🔍</span>
+          <input id="dc-quick-code" class="fi" placeholder="종목코드 입력 (예: 379810)" style="width:200px;padding-left:36px;font-size:13px;">
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="dcQuickAdd()">조회 및 추가</button>
+        <button class="btn btn-sec btn-sm" id="dcFetchAllBtn" onclick="fetchDCPrices()">🔄 현재가 전체 갱신</button>
+      </div>
+      <div class="al al-i" style="font-size:12px; margin-bottom:16px;">
+        💡 <b>종목코드</b>를 입력하고 <b>조회 및 추가</b>를 누르면 현재가, 10년 CAGR, 배당률이 자동 반영됩니다.
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;flex-wrap:wrap;background:rgba(0,0,0,0.2);padding:12px;border-radius:var(--radius-sm);">
+        <div class="frow" style="margin:0;min-width:200px;">
+          <label class="fl">일괄 수익률 적용 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+          <div style="position:relative; display:flex; align-items:center; max-width:160px;">
+            <input class="fi mono" id="dc-rr-stocks" type="number" value="" placeholder="자동 (CAGR)" step="0.5" oninput="calcDB()" style="padding-right: 24px;">
+            <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+          </div>
+          <div class="hint" style="margin-top:6px;">비워두면 각 종목 CAGR의 가중평균이 적용됩니다.</div>
+        </div>
+        <div id="dc-live-result-stocks" class="al al-s" style="flex:1;min-width:180px;margin:0;font-size:13px;display:flex;align-items:center;justify-content:center;"></div>
+      </div>
+      <div style="overflow-x:auto; border:1px solid var(--bd); border-radius:var(--radius-sm);">
+        <table class="ht" style="min-width:820px; margin-bottom:0;">
+          <thead><tr>
+            <th style="width:85px; padding:12px;">종목코드</th>
+            <th style="width:160px">종목명</th>
+            <th class="r" style="width:75px">수량(주)</th>
+            <th class="r" style="width:80px">평단(원)</th>
+            <th class="r" style="width:85px">현재가(원)</th>
+            <th class="r" style="width:65px">수익률</th>
+            <th class="r" style="width:90px">평가금액</th>
+            <th class="r" style="width:75px">10년CAGR</th>
+            <th class="r" style="width:65px">배당률%</th>
+            <th style="width:38px"></th>
+          </tr></thead>
+          <tbody id="dc-tbody"></tbody>
+          <tfoot><tr>
+            <td colspan="6" style="text-align:right;font-size:11px;color:var(--t2);padding:5px 6px;">DC형 합계 (평가금액)</td>
+            <td id="dc-total-ev" class="r tcol" style="padding:5px 6px;font-family:monospace;font-size:13px;"></td>
+            <td colspan="3"></td>
+          </tr></tfoot>
+        </table>
+      </div>
+      <div id="dc-cagr-avg" class="al al-s" style="font-size:12px;margin-top:6px;display:none;"></div>
+    </div>
+  </div>
+
+</div><!-- /tab-basic -->
+
+<!-- ════ 자산/계좌 ════ -->
+  <div id="tab-accts" class="panel">
+    <div class="card" style="border-top:3px solid var(--purple); border-color:rgba(139,92,246,0.3);">
+      <div class="ctitle">
+        💴 월 투자 예산 및 절세 자동배분
+        <div class="ctr"><span class="badge" style="background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3);">계좌 자동생성</span></div>
+      </div>
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="frow">
+          <label class="fl">월 투자 예산 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+          <input class="fi mono" id="budget" type="number" value="1000000" oninput="ka(this,'ka-bgt');updateBudBar();Gv('auto-budget-hidden',this.value);G('ka-auto-budget').textContent=toKor(+this.value)" style="font-size:16px; font-weight:600; color:var(--purple);">
+          <input id="auto-budget" type="hidden" value="1000000">
+          <div class="ka" id="ka-bgt"></div>
+          <div class="ka" id="ka-auto-budget" style="display:none;"></div>
+        </div>
+        <div>
+          <label class="fl" style="opacity:0;">배분 현황</label>
+          <div id="bud-bar" class="alloc-bar"></div>
+          <div id="bud-lbl" style="font-size:12px;color:var(--t2);text-align:right;margin-top:6px;font-weight:500;"></div>
+        </div>
+      </div>
+      <hr class="d">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+      <button class="btn btn-purple btn-sm" onclick="applyAutoBudgetCreate()">✨ 절세 자동배분 + 계좌 생성</button>
+      <button class="btn btn-sec btn-sm" onclick="previewAutoBudget()">👁 미리보기</button>
+      <span style="color:var(--t3);font-size:12px">|</span>
+      <label style="display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;">
+        <input type="checkbox" id="globalRR-on" onchange="applyGlobalRR(this.checked)">수익률 일괄
+      </label>
+      <input class="fi mono" id="globalRR" type="number" value="7" step="0.5" style="max-width:60px;padding:3px 6px;font-size:12px;"
+        oninput="if(G('globalRR-on').checked)applyGlobalRR(true);updateRule72()">
+      <span style="font-size:11px;color:var(--t2)">%</span>
+      <button class="btn btn-xs" style="background:rgba(45,190,116,.15);border:1px solid var(--green);color:var(--green)" onclick="setGlobalRR(3)">🛡3%</button>
+      <button class="btn btn-xs" style="background:rgba(59,143,232,.15);border:1px solid var(--blue);color:var(--blue)" onclick="setGlobalRR(5)">⚖5%</button>
+      <button class="btn btn-xs" style="background:rgba(155,111,224,.15);border:1px solid var(--purple);color:var(--purple)" onclick="setGlobalRR(8)">🚀8%</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;min-height:18px;">
+      <span id="rule72-result" style="font-size:12px;color:var(--goldl);flex:1;"></span>
+      <span id="globalRR-status" style="font-size:11px;color:var(--t3)">체크시 전체 수익률 동일 적용</span>
+    </div>
+    <div id="auto-budget-preview" style="display:none;background:var(--bg2);border-radius:6px;padding:10px;font-size:12px;margin-top:6px;"></div>
+  </div>
+  <div class="al al-i" style="font-size:12px;margin-bottom:8px;">
+    💡 직접 추가: ① ISA(비과세) → ② 연금저축(세액공제) → ③ IRP(추가공제) 순으로 채우는 게 유리합니다.
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+    <select class="fs" id="newAcct" style="max-width:300px;">
+      <option value="">-- 계좌 유형 선택 --</option>
+      <optgroup label="절세 계좌">
+        <option value="ISA_BRK">ISA 중개형 — 비과세 200만원</option>
+        <option value="ISA_GEN">ISA 일반형 — 비과세 200만원</option>
+        <option value="ISA_WKR">ISA 서민형 — 비과세 400만원</option>
+        <option value="PENSION_FUND">연금저축펀드 — 세액공제 16.5/13.2%</option>
+        <option value="PENSION_INS">연금저축보험</option>
+        <option value="IRP_ACCUM">적립IRP — 추가 세액공제</option>
+        <option value="IRP_RETIRE">퇴직IRP</option>
+      </optgroup>
+      <optgroup label="일반">
+        <option value="STOCKS">주식계좌</option>
+        <option value="SUBSCRIPTION">청약저축</option>
+        <option value="CMA">CMA</option>
+        <option value="DEPOSIT">예금·적금</option>
+        <option value="GENERAL">일반계좌</option>
+      </optgroup>
+      <optgroup label="특수">
+        <option value="YOUTH_LEAP">청년도약계좌</option>
+        <option value="DISABLED">장애인전용저축</option>
+        <option value="CUSTOM">사용자정의 ★</option>
+      </optgroup>
+    </select>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <input class="fi mono" id="quick-mo" type="number" placeholder="월납입(원)" style="width:130px;padding:4px 8px;font-size:12px;">
+        <span style="font-size:11px;color:var(--t2)">월납입</span>
+      </div>
+    <button class="btn btn-green" onclick="addAcct()">＋ 계좌 추가</button>
+  </div>
+  <div id="accts-list"></div>
+  <!-- 세액공제 환급액 재투자 -->
+  <div class="card" style="border-color:rgba(16, 185, 129, 0.3);">
+    <div class="ctitle">💰 세액공제 환급액 재투자</div>
+    <div class="al al-i" style="font-size:11px;margin-bottom:8px;">
+      💡 <b>세액공제란?</b> 연금저축·IRP 납입액의 13.2~16.5%를 매년 세금에서 돌려받는 제도입니다.<br>
+      환급금을 다시 투자 계좌에 넣으면 <b>복리 효과가 극대화</b>됩니다.<br>
+      예: 연금저축 600만+IRP 300만 납입 → 연 환급 약 <b>148만원</b> → 20년 재투자 시 약 <b>+5,400만원</b>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+        <input type="checkbox" id="taxReinvest" checked>재투자 실행
+      </label>
+      <div style="flex:1;min-width:180px;">
+        <select class="fs" id="taxReinvestTgt"><option value="">투자 안 함</option></select>
+      </div>
+      <div class="hint" id="tax-hint" style="flex-basis:100%"></div>
+    </div>
+  </div>
+  <div class="card"><div class="ctitle">📊 세액공제 요약</div><div class="g4" id="tax-grid"></div></div>
+</div>
+
+<!-- ════ 대출·보험 ════ -->
+<div id="tab-loans" class="panel">
+  <div class="g2">
+    <!-- 대출 카드 -->
+    <div class="card" style="border-top:3px solid var(--red);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <b style="font-size:16px;color:var(--t1);">🏠 대출 내역</b>
+          <div style="font-size:12px;color:var(--t3);margin-top:4px;">매월 상환액을 현금흐름에서 차감합니다.</div>
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="addLoan()" style="border-radius:20px; padding:6px 12px;">＋ 대출 추가</button>
+      </div>
+      <div id="loan-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+    
+    <!-- 보험 카드 -->
+    <div class="card" style="border-top:3px solid var(--blue);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <b style="font-size:16px;color:var(--t1);">🛡️ 보험 내역</b>
+          <div style="font-size:12px;color:var(--t3);margin-top:4px;">납입 완료 시점까지 매월 지출에 포함됩니다.</div>
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="addIns()" style="border-radius:20px; padding:6px 12px;">＋ 보험 추가</button>
+      </div>
+      <div id="ins-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 시뮬레이션 ════ -->
+<div id="tab-sim" class="panel">
+  <div id="sim-empty" class="al al-w" style="font-size:14px; text-align:center; padding:40px;">
+    <div style="font-size:32px; margin-bottom:12px;">📊</div>
+    기본 설정과 자산/계좌 정보를 모두 입력하신 후<br>우측 상단의 <b style="color:var(--goldl)">▶ 시뮬레이션 실행</b> 버튼을 클릭해주세요.
+  </div>
+  <div id="sim-res" style="display:none;">
+    <!-- 핵심 요약 카드 -->
+    <div id="sim-summary" class="card" style="margin-bottom:16px;border-radius:var(--radius-lg);padding:24px;border:1px solid rgba(16, 185, 129, 0.3);background:linear-gradient(to bottom right, rgba(16, 185, 129, 0.05), transparent);"></div>
+    <div id="sim-guide" style="display:none;background:var(--bgc);border:1px solid rgba(16, 185, 129, 0.3);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;"></div>
+    
+    <div class="sgrids" id="sim-stats" style="margin-bottom:16px;"></div>
+    
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="card" style="margin-bottom:0; border-top:3px solid var(--goldl);">
+        <div class="ctitle">🎯 목표 달성도</div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:8px;">
+          <span>은퇴 시점 예상 자산 대비 목표 자산</span>
+          <strong id="pg-lbl" style="color:var(--goldl);">0%</strong>
+        </div>
+        <div class="pbw" style="height:12px; border-radius:6px; background:rgba(255,255,255,0.05);">
+          <div class="pbf" id="pg-bar" style="width:0%; height:100%; border-radius:6px; background:linear-gradient(90deg, var(--gold), var(--goldl)); transition:width 1s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+        </div>
+        <div id="pg-desc" style="font-size:13px;color:var(--t3);margin-top:12px; line-height:1.5;"></div>
+      </div>
+      
+        <div class="card" style="margin-bottom:0; border-top:3px solid var(--goldd);">
+          <div class="ctitle">🔢 목표 달성 역산기</div>
+        <div class="g4" style="align-items:end;">
+          <div class="frow">
+            <label class="fl">달성 목표 자산 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="rev-target" type="number" value="500000000" oninput="ka(this,'ka-rv')">
+            <div class="ka" id="ka-rv"></div>
+          </div>
+          <div class="frow">
+            <label class="fl">현재 월납입 합계 <span style="font-size:11px;color:var(--t3);font-weight:400">(수정 가능)</span></label>
+            <input class="fi mono" id="rev-cur" type="number" style="background:rgba(255,255,255,0.02);" oninput="G('rev-cur').style.background='var(--ifocus)'">
+          </div>
+          <div class="frow">
+            <label class="fl">가정 수익률 <span style="font-size:11px;color:var(--t3);font-weight:400">(0=계좌별 자동)</span></label>
+            <div style="position:relative; display:flex; align-items:center;">
+              <input class="fi mono" id="rev-rr" type="number" value="0" step="0.5" style="padding-right: 24px;">
+              <span style="position:absolute; right:12px; color:var(--t3)">%</span>
+            </div>
+          </div>
+          <div><button class="btn btn-gold" onclick="calcReverse()" style="width:100%;">역산 계산</button></div>
+        </div>
+        <div id="rev-result" class="al al-s" style="display:none;margin-top:16px;font-size:13px; padding:12px; border-radius:var(--radius-sm);"></div>
+      </div>
+    </div>
+      <div class="card" style="border-top:3px solid var(--blue); border-color:rgba(59,130,246,0.3);">
+        <div class="ctitle">🏥 은퇴 후 건강보험료 추정 <span class="badge" style="background:rgba(59,130,246,0.15);color:var(--blue);border:1px solid rgba(59,130,246,0.3);">지역가입자</span></div>
+        <div class="al al-i" style="font-size:12px;margin-bottom:16px;">
+          💡 은퇴 후 직장가입자 자격을 상실하면 <b>지역가입자로 전환</b>되어 재산과 소득에 따라 건강보험료가 부과됩니다.
+        </div>
+        <div class="g3">
+          <div class="frow">
+            <label class="fl">보유 부동산 공시지가 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="realEstate" type="number" value="0" oninput="ka(this,'ka-re2');calcHealth()">
+            <div class="ka" id="ka-re2"></div>
+          </div>
+          <div class="frow">
+            <label class="fl">보유 금융자산 <span style="font-size:11px;color:var(--t3);font-weight:400">(시뮬레이션 연동)</span></label>
+            <div class="fi mono" id="fin-asset" style="background:rgba(255,255,255,0.02);cursor:not-allowed;color:var(--goldl);display:flex;align-items:center;">시뮬레이션 실행 시 자동 반영</div>
+          </div>
+          <div class="frow">
+            <label class="fl">국민연금 외 연간 기타 소득 <span style="font-size:11px;color:var(--t3);font-weight:400">(원)</span></label>
+            <input class="fi mono" id="healthInc" type="number" value="0" oninput="ka(this,'ka-hi');calcHealth()">
+            <div class="ka" id="ka-hi"></div>
+            <div class="hint" style="margin-top:6px;">국민연금 수령액은 시뮬레이션에서 자동 반영됩니다.</div>
+          </div>
+        </div>
+        <div id="health-res" class="al al-s" style="font-size:13px;margin-top:16px; display:flex; align-items:center; justify-content:center;"></div>
+      </div>
+      <div class="card" style="margin-bottom:16px; border:none; background:transparent; padding:0; box-shadow:none;">
+        <div class="ctitle" style="padding:0 16px;">📈 은퇴 자산 추이 그래프</div>
+        <div class="cw" style="height:400px; background:var(--bg2); border-radius:var(--radius-lg); padding:16px; border:1px solid var(--bdl);">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--t1);">
+        <div class="ctitle" style="justify-content:space-between;">
+          <div>
+            📋 상세 현금흐름표
+            <span style="font-size:11px;color:var(--teal);margin-left:8px;font-weight:500;background:rgba(20,184,166,0.1);padding:2px 6px;border-radius:4px;">● 배당금 포함</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="vtog" style="border-radius:var(--radius-sm);">
+              <button class="on" onclick="setView('year',this)">연도별</button>
+              <button onclick="setView('month',this)">월별</button>
+            </div>
+            <button class="btn btn-blue btn-sm" onclick="toggleFS()">⛶ 전체화면</button>
+            <button class="btn btn-sec btn-sm" onclick="doExcel()">📊 엑셀 다운로드</button>
+          </div>
+        </div>
+        <div class="sim-wrap" id="simWrap" style="margin-top:12px; border-radius:var(--radius-md);">
+          <table class="st"><thead id="sim-th"></thead><tbody id="sim-tb"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ════ 시나리오 ════ -->
+<div id="tab-scenario" class="panel">
+  <div class="card" style="border-top:3px solid var(--purple);">
+    <div class="ctitle">🎲 수익률 시나리오 비교</div>
+    <div class="al al-i" style="font-size:12px;margin-bottom:16px;">
+      💡 다양한 연평균 수익률(CAGR) 가정에 따른 <b>은퇴 자산의 변화를 한눈에 비교</b>해 볼 수 있습니다.
+    </div>
+    <div class="g4">
+      <div class="frow">
+        <label class="fl">낙관적 시나리오 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+        <input class="fi mono" id="sc-opt" type="number" value="10" step="0.5" style="border-color:rgba(45,190,116,0.3); background:rgba(45,190,116,0.05);">
+      </div>
+      <div class="frow">
+        <label class="fl">평균 시나리오 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+        <input class="fi mono" id="sc-avg" type="number" value="7" step="0.5" style="border-color:rgba(16, 185, 129, 0.3); background:rgba(16, 185, 129, 0.05);">
+      </div>
+      <div class="frow">
+        <label class="fl">비관적 시나리오 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+        <input class="fi mono" id="sc-pes" type="number" value="3" step="0.5" style="border-color:rgba(224,85,85,0.3); background:rgba(224,85,85,0.05);">
+      </div>
+      <div class="frow">
+        <label class="fl">ISA 만기 후 배당투자 <span style="font-size:11px;color:var(--t3);font-weight:400">(%)</span></label>
+        <input class="fi mono" id="sc-div" type="number" value="6" step="0.5" style="border-color:rgba(43,191,176,0.3); background:rgba(43,191,176,0.05);">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap; margin-top:16px; padding-top:16px; border-top:1px solid var(--bd);">
+      <div class="sc-chip" style="background:rgba(45,190,116,.15);border:1px solid rgba(45,190,116,.3);color:var(--green);">● 낙관</div>
+      <div class="sc-chip" style="background:rgba(16, 185, 129, 0.15);border:1px solid rgba(16, 185, 129, 0.3);color:var(--goldl);">● 평균</div>
+      <div class="sc-chip" style="background:rgba(224,85,85,.15);border:1px solid rgba(224,85,85,.3);color:var(--red);">● 비관</div>
+      <div class="sc-chip" style="background:rgba(43,191,176,.15);border:1px solid rgba(43,191,176,.3);color:var(--teal);">● ISA 만기 후 배당투자</div>
+      <button class="btn btn-purple" style="margin-left:auto; padding:8px 24px;" onclick="runScenario()">📊 시나리오 분석 실행</button>
+    </div>
+  </div>
+  <div id="sc-empty" class="al al-w" style="font-size:14px; text-align:center; padding:40px;">
+    <div style="font-size:32px; margin-bottom:12px;">📊</div>
+    먼저 <b>시뮬레이션 결과</b> 탭에서 기본 시뮬레이션을 실행해야 비교가 가능합니다.
+  </div>
+  <div id="sc-res" style="display:none;">
+    <div class="card" style="margin-bottom:16px; border:none; background:transparent; padding:0; box-shadow:none;">
+      <div class="ctitle" style="padding:0 16px;">📈 시나리오별 자산 추이 비교</div>
+      <div class="cw" style="height:360px; background:var(--bg2); border-radius:var(--radius-lg); padding:16px; border:1px solid var(--bdl);">
+        <canvas id="scChart"></canvas>
+      </div>
+    </div>
+    <div class="g4" id="sc-stats" style="margin-bottom:16px;"></div>
+    <div class="card">
+      <div class="ctitle">📋 시나리오별 상세 결과 비교표</div>
+      <div class="sim-wrap" style="margin-top:12px; border-radius:var(--radius-md);">
+        <table class="st"><thead id="sc-th"></thead><tbody id="sc-tb"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ AI 평가 ════ -->
+<div id="tab-ai" class="panel">
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="card" style="border-top:3px solid var(--purple);">
+        <div class="ctitle">🤖 AI 맞춤형 포트폴리오 분석</div>
+        <div class="al al-i" style="font-size:12px;margin-bottom:16px;">
+          💡 사용자의 현재 자산 상태, 저축액, 목표, 수익률 등을 기반으로 AI가 분석하고 개선점을 제안합니다.<br>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+            <strong style="color:var(--blue)">Gemini API (무료)</strong>: <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--blue);text-decoration:underline;">aistudio.google.com</a> (AIza...)<br>
+            <strong style="color:var(--blue)">ChatGPT API</strong>: <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--blue);text-decoration:underline;">platform.openai.com</a> (sk-...)
+          </div>
+        </div>
+        <div class="frow" style="margin-bottom:16px;">
+          <label class="fl">집중 분석 항목</label>
+          <select class="fs" id="aiFocus" style="border-color:var(--purple); background:rgba(139,92,246,0.05);">
+            <option value="overall">📊 전반적 종합 분석 및 포트폴리오 점검</option>
+            <option value="tax">🛡️ 절세 계좌 (ISA/IRP/연금저축) 최적화</option>
+            <option value="div">💰 배당 투자 및 현금흐름 강화 전략</option>
+            <option value="retire">🎯 목표 나이 은퇴 가능성 진단</option>
+            <option value="isa">⏳ ISA 만기 시 최적 이전/재투자 전략</option>
+            <option value="loan">💳 대출 상환 vs 투자 우선순위 분석</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-purple" onclick="runAI()" id="ai-btn" style="flex:1; padding:10px 0;">🤖 AI 분석 시작</button>
+          <button class="btn btn-gold" onclick="runAICompare()" style="flex:1; padding:10px 0;">⚡ AI 추천안과 비교</button>
+          <button class="btn btn-sec btn-sm" onclick="clearAI()">초기화</button>
+        </div>
+      </div>
+      <div class="card" id="ai-suggs" style="display:none; border-color:var(--goldd);">
+        <div class="ctitle">💡 AI 개선 제안 <span style="font-size:11px;color:var(--t3);font-weight:400;margin-left:8px;">클릭하면 설정에 즉시 반영됩니다.</span></div>
+        <div id="ai-sugg-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+      <div class="card" id="ai-cmp-card" style="display:none;">
+        <div class="ctitle">⚡ 내 계획 vs AI 추천 자산 비교</div>
+        <div class="cw" style="height:250px; background:var(--bg2); border-radius:var(--radius-lg); padding:16px; border:1px solid var(--bdl);">
+          <canvas id="cmpChart"></canvas>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;" id="cmp-stats"></div>
+      </div>
+    </div>
+      <div class="card" style="height:100%; display:flex; flex-direction:column; border-top:3px solid var(--goldl);">
+      <div class="ctitle">📝 AI 상세 분석 보고서</div>
+      <div class="ai-resp" id="ai-resp" style="flex:1; min-height:400px; padding:16px; background:rgba(0,0,0,0.2); border:1px solid var(--bd); border-radius:var(--radius-sm); font-size:13px; line-height:1.6;">
+        <div style="display:flex; height:100%; align-items:center; justify-content:center; color:var(--t3); flex-direction:column; gap:12px;">
+          <div style="font-size:32px;">🤖</div>
+          <div>분석 중점 항목을 선택하고 'AI 분석 시작' 버튼을 누르시면<br>여기에 상세한 맞춤형 리포트가 생성됩니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent chatbot (Gemini via local server + .env) -->
+  <div class="card agent-chat-card" style="margin-top:16px; border-top:3px solid rgba(139,92,246,0.45);">
+    <div class="ctitle" style="flex-wrap:wrap; gap:8px;">
+      <span>💬 에이전트 챗봇 · 프롬프트</span>
+      <div class="ctr" style="gap:8px; align-items:center;">
+        <span id="agent-server-badge" class="badge" style="background:rgba(113,113,122,0.25);color:var(--t2);border:1px solid var(--bdl);">서버 확인 중…</span>
+        <button type="button" class="btn btn-sec btn-sm" onclick="clearAgentChat()">대화 비우기</button>
+      </div>
+    </div>
+    <div class="al al-i" style="font-size:12px;margin-bottom:12px;">
+      <b style="color:var(--purple)">npm start</b>로 이 폴더를 띄우면 <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">.env</code>의 <b>GEMINI_API_KEY</b>가 서버에서만 사용됩니다 (브라우저에 키가 노출되지 않음).<br>
+      파일만 더블클릭으로 연 경우에는 이 챗봇 대신 상단 API 키 입력 후 기존 「AI 분석」을 사용하세요.
+    </div>
+    <div class="frow" style="margin-bottom:10px;">
+      <label class="fl">시스템 프롬프트 (에이전트 역할·톤)</label>
+      <textarea class="fi agent-sys-ta" id="agent-system-prompt" rows="4" placeholder="역할과 답변 스타일을 정의하세요."></textarea>
+    </div>
+    <label class="agent-ctx-row">
+      <input type="checkbox" id="agent-ctx-sim" checked>
+      <span>시뮬레이션·입력 요약을 매 요청에 자동 포함 (컨텍스트)</span>
+    </label>
+    <div id="agent-chat-msgs" class="agent-chat-msgs" aria-live="polite"></div>
+    <div class="agent-chat-compose">
+      <textarea class="fi" id="agent-chat-input" rows="2" placeholder="질문을 입력하세요… (Shift+Enter 줄바꿈, Enter 전송)"></textarea>
+      <button type="button" class="btn btn-purple" id="agent-chat-send" onclick="sendAgentChat()">전송</button>
+    </div>
+  </div>
+</div><!-- /tab-ai -->
+
+</div><!-- /main -->
+</div><!-- /sp-shell -->
+
+<button type="button" class="sp-fab" onclick="runSim()" title="시뮬레이션 실행" aria-label="시뮬레이션 실행">
+  <span class="material-symbols-outlined">calculate</span>
+</button>
+<script src="script.js"></script>
+</body>
+</html>

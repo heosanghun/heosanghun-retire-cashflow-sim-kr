@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#e2e2e2",
+              "on-primary-container": "#8690ee",
+              "surface-container": "#eeeeee",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002204",
+              "on-surface-variant": "#454652",
+              "primary": "#000666",
+              "surface-container-high": "#e8e8e8",
+              "secondary-container": "#a0f399",
+              "on-tertiary-container": "#e17c5a",
+              "primary-fixed-dim": "#bdc2ff",
+              "on-primary-fixed": "#000767",
+              "tertiary": "#380b00",
+              "on-background": "#1a1c1c",
+              "error": "#ba1a1a",
+              "outline": "#767683",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-tertiary-fixed-variant": "#7b2e12",
+              "secondary-fixed-dim": "#88d982",
+              "surface-container-low": "#f3f3f3",
+              "primary-fixed": "#e0e0ff",
+              "on-secondary-container": "#217128",
+              "inverse-primary": "#bdc2ff",
+              "on-surface": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#390c00",
+              "on-secondary-fixed-variant": "#005312",
+              "background": "#f9f9f9",
+              "secondary-fixed": "#a3f69c",
+              "tertiary-container": "#5c1800",
+              "surface-tint": "#4c56af",
+              "error-container": "#ffdad6",
+              "primary-container": "#1a237e",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "surface-bright": "#f9f9f9",
+              "inverse-surface": "#2f3131",
+              "on-primary-fixed-variant": "#343d96",
+              "outline-variant": "#c6c5d4",
+              "surface": "#f9f9f9",
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-highest": "#e2e2e2",
+              "secondary": "#1b6d24",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#FFFFFF] dark:bg-slate-900 h-16 px-8 flex justify-between items-center transition-all">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tighter text-[#000666] dark:text-white">The Sovereign Path</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] transition-colors duration-200" href="#">Markets</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] transition-colors duration-200" href="#">Advisory</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] transition-colors duration-200" href="#">Library</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container h-10 px-4 rounded-full">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search strategy..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500">notifications</button>
+<button class="material-symbols-outlined text-slate-500">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User profile" data-alt="Professional headshot of a financial advisor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb7GVEmPXzbEhJScczVmt6XrxnMqF_CvoosQA1ULT5sK2xGkLEjfATq3QHVGkpoBwKSGX5B0iiMiaW9EV75HTgnbqa79S2bOwKriD2cqt1l-gEz31UhVa90O6a_bC_x1YAPiH-AZ9kRYSfJFwV4GRIfrMGSFi3653-X_5dyfVOmOssegtnymZVl1HRW9ijhAepxoQLlmr3tUTOha3CCRDXAb23-pY5eEh9QJOInnGmkae1b6Rj-Ntvjvdq0Ti-Pof3E0PISRFUEKc"/>
+</div>
+</div>
+<div class="bg-[#F3F3F3] dark:bg-slate-800 h-[1px] w-full absolute bottom-0 left-0"></div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#E8E8E8] dark:bg-slate-950 flex flex-col py-8 gap-y-2">
+<div class="px-6 mb-10 mt-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="architecture">architecture</span>
+</div>
+<span class="text-lg font-black text-[#000666] dark:text-white uppercase tracking-widest">Sovereign Path</span>
+</div>
+<p class="text-[10px] text-slate-500 font-semibold tracking-widest uppercase pl-11">Stoic Wealth Architect</p>
+</div>
+<nav class="flex-1 flex flex-col">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] font-semibold text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-[#FFFFFF] dark:bg-slate-800 text-[#000666] dark:text-blue-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="edit_note">edit_note</span>
+<span class="font-['Manrope'] font-semibold text-sm">Input</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="query_stats">query_stats</span>
+<span class="font-['Manrope'] font-semibold text-sm">Result</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Manrope'] font-semibold text-sm">Portfolio</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4 rounded-full font-bold text-sm tracking-wide shadow-lg active:scale-95 duration-150 transition-all">
+                New Simulation
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto px-10 py-12">
+<!-- Header Section -->
+<div class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2 font-headline">Cash Flow Blueprint</h1>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed">Map your inflows and outflows with clinical precision. This data forms the bedrock of your sovereign wealth architecture.</p>
+</div>
+<div class="grid grid-cols-12 gap-10">
+<!-- Input Grid (8 Cols) -->
+<div class="col-span-8 space-y-12">
+<!-- Income Streams Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold font-headline flex items-center gap-2">
+<span class="w-2 h-6 bg-secondary rounded-full"></span>
+                                Income Streams
+                            </h2>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-base">add_circle</span>
+                                Add Stream
+                            </button>
+</div>
+<!-- Bento Grid of Income Cards -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary transition-all hover:shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Primary Salary</label>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<div class="relative">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 text-2xl font-bold text-on-surface-variant">$</span>
+<input class="w-full pl-6 border-none focus:ring-0 text-3xl font-black font-headline p-0 text-primary" type="text" value="8,500.00"/>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded uppercase">Active</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase">Monthly</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary-fixed-dim transition-all hover:shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Dividends &amp; Interest</label>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<div class="relative">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 text-2xl font-bold text-on-surface-variant">$</span>
+<input class="w-full pl-6 border-none focus:ring-0 text-3xl font-black font-headline p-0 text-primary" type="text" value="450.00"/>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded uppercase">Passive</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase">Quarterly Avg</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Expenses Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold font-headline flex items-center gap-2">
+<span class="w-2 h-6 bg-tertiary rounded-full"></span>
+                                Estimated Expenses
+                            </h2>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-base">add_circle</span>
+                                Add Expense
+                            </button>
+</div>
+<div class="space-y-4">
+<!-- Expense Row -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between transition-all hover:bg-white group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div>
+<p class="font-bold text-sm">Housing &amp; Utilities</p>
+<p class="text-[10px] text-outline uppercase font-bold tracking-tighter">Fixed Monthly</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-7 pr-4 py-2 text-right font-bold w-32 group-hover:bg-surface-container transition-colors" type="text" value="2,800.00"/>
+</div>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+</div>
+</div>
+<!-- Expense Row -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between transition-all hover:bg-white group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<p class="font-bold text-sm">Lifestyle &amp; Dining</p>
+<p class="text-[10px] text-outline uppercase font-bold tracking-tighter">Variable Average</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-7 pr-4 py-2 text-right font-bold w-32 group-hover:bg-surface-container transition-colors" type="text" value="1,200.00"/>
+</div>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+</div>
+</div>
+<!-- Expense Row -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between transition-all hover:bg-white group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<p class="font-bold text-sm">Transport &amp; Insurance</p>
+<p class="text-[10px] text-outline uppercase font-bold tracking-tighter">Fixed Monthly</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-7 pr-4 py-2 text-right font-bold w-32 group-hover:bg-surface-container transition-colors" type="text" value="650.00"/>
+</div>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Summary & Tips (4 Cols) -->
+<div class="col-span-4 space-y-8">
+<!-- Architect's Tip Callout -->
+<div class="bg-primary text-white p-8 rounded-2xl relative overflow-hidden shadow-xl">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">lightbulb</span>
+<span class="text-[10px] font-black uppercase tracking-[0.2em]">Architect's Tip</span>
+</div>
+<h3 class="text-xl font-bold font-headline mb-4 leading-snug">The 30% Buffer Rule</h3>
+<p class="text-on-primary-container text-sm leading-relaxed mb-6">"True financial resilience isn't just about matching income to expenses. It's about ensuring your primary salary doesn't exceed 70% of your total projected needs. Build the buffer before you build the empire."</p>
+<button class="text-xs font-bold underline decoration-secondary decoration-2 underline-offset-4">Read Wealth Principles</button>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-full -mr-10 -mt-10 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-on-primary-container opacity-5 rounded-full -ml-10 -mb-10 blur-2xl"></div>
+</div>
+<!-- Sticky Summary Card -->
+<div class="glass-panel p-8 rounded-2xl shadow-lg border border-outline-variant border-opacity-20 sticky top-24">
+<h3 class="text-sm font-bold uppercase tracking-widest text-outline mb-8">Executive Summary</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Total Inflow</span>
+<span class="text-secondary font-bold font-headline">$8,950.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Total Outflow</span>
+<span class="text-tertiary font-bold font-headline">-$4,650.00</span>
+</div>
+<div class="pt-6 border-t border-outline-variant border-opacity-30">
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Net Monthly Cash Flow</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black font-headline text-primary">$4,300.00</span>
+<span class="text-secondary-fixed-dim text-xs font-bold">+48%</span>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="pt-4">
+<div class="flex justify-between text-[10px] font-bold text-outline mb-2 uppercase tracking-tighter">
+<span>Savings Velocity</span>
+<span>Target: 50%</span>
+</div>
+<div class="h-2 w-full bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[48%] rounded-full"></div>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold text-sm mt-4 hover:shadow-primary/20 hover:shadow-lg transition-all">
+                                Lock &amp; Proceed to Analysis
+                            </button>
+</div>
+</div>
+<!-- Contextual Status -->
+<div class="bg-secondary-fixed/30 p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-secondary-fixed">Analysis: Positive Variance</p>
+<p class="text-[10px] text-on-secondary-fixed-variant">Your surplus exceeds the architect's benchmark by 12%.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick actions -->
+<button class="fixed bottom-10 right-10 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined">help</span>
+</button>
+</body></html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulation Result | The Sovereign Path</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#e2e2e2",
+              "on-primary-container": "#8690ee",
+              "surface-container": "#eeeeee",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002204",
+              "on-surface-variant": "#454652",
+              "primary": "#000666",
+              "surface-container-high": "#e8e8e8",
+              "secondary-container": "#a0f399",
+              "on-tertiary-container": "#e17c5a",
+              "primary-fixed-dim": "#bdc2ff",
+              "on-primary-fixed": "#000767",
+              "tertiary": "#380b00",
+              "on-background": "#1a1c1c",
+              "error": "#ba1a1a",
+              "outline": "#767683",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-tertiary-fixed-variant": "#7b2e12",
+              "secondary-fixed-dim": "#88d982",
+              "surface-container-low": "#f3f3f3",
+              "primary-fixed": "#e0e0ff",
+              "on-secondary-container": "#217128",
+              "inverse-primary": "#bdc2ff",
+              "on-surface": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#390c00",
+              "on-secondary-fixed-variant": "#005312",
+              "background": "#f9f9f9",
+              "secondary-fixed": "#a3f69c",
+              "tertiary-container": "#5c1800",
+              "surface-tint": "#4c56af",
+              "error-container": "#ffdad6",
+              "primary-container": "#1a237e",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "surface-bright": "#f9f9f9",
+              "inverse-surface": "#2f3131",
+              "on-primary-fixed-variant": "#343d96",
+              "outline-variant": "#c6c5d4",
+              "surface": "#f9f9f9",
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-highest": "#e2e2e2",
+              "secondary": "#1b6d24",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      .custom-spline {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 0;
+      }
+      .glass-panel {
+        background: rgba(249, 249, 249, 0.8);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body text-on-background antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#FFFFFF] dark:bg-slate-900">
+<div class="flex justify-between items-center h-16 px-8 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tighter text-[#000666] dark:text-white">The Sovereign Path</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] dark:hover:text-blue-200 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#000666] dark:text-blue-300 font-bold border-b-2 border-[#000666] py-1" href="#">Simulation</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] dark:hover:text-blue-200 transition-colors duration-200" href="#">Advisory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-md text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search wealth data..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:text-primary"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:text-primary"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="User profile" data-alt="User profile photo in circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6nvDBPgAk-MGW6f2VypRTSeF5Xvoju22BeiCgJh_5H06bxG2FXVG9JnwAvr2HF6yg0zG93FKnmPfttWe4Cf7Zmi8ELgB_puFvN9ZaviteLBHjk1pfAYlKZkd9jml968NUAsG9I3JAArgb9obcLYB_ij2HDwZBLGSe070cIHNw-ceUmKSUr-o3fjTQM-0t23KcVsOfWsNDTpCdVWvlOC9pQmYdhGQPnraUA9OkqX0LLtGVIyr6KhA29Is2f_wW74vYyXpWsVYwCos"/>
+</div>
+</div>
+</div>
+<div class="bg-[#F3F3F3] dark:bg-slate-800 h-[1px] w-full absolute bottom-0"></div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#E8E8E8] dark:bg-slate-950 flex flex-col py-8 gap-y-2 pt-24">
+<div class="px-8 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<div class="text-lg font-black text-[#000666] dark:text-white uppercase tracking-widest leading-none">Sovereign Path</div>
+<div class="font-['Manrope'] font-semibold text-[10px] text-slate-500 uppercase tracking-wider">Stoic Wealth Architect</div>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-y-1">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all flex items-center gap-3 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Manrope'] font-semibold text-sm">Dashboard</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all flex items-center gap-3 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-['Manrope'] font-semibold text-sm">Input</span>
+</a>
+<a class="bg-[#FFFFFF] dark:bg-slate-800 text-[#000666] dark:text-blue-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Manrope'] font-semibold text-sm">Result</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full transition-all flex items-center gap-3 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Manrope'] font-semibold text-sm">Portfolio</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4 rounded-full font-bold shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Simulation
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto p-10 space-y-10">
+<!-- Header & Key Metrics Bento -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-12 space-y-2">
+<h1 class="font-headline font-extrabold text-4xl tracking-tight text-on-surface">Your Retirement Horizon</h1>
+<p class="text-on-surface-variant font-medium">Simulation Alpha-7: Stoic Accumulation Strategy</p>
+</div>
+<!-- Primary Metric Hero -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-10 rounded-xl flex flex-col justify-between h-full min-h-[320px]">
+<div>
+<span class="text-label-sm uppercase tracking-widest text-outline font-bold">Final Projected Balance</span>
+<div class="font-headline text-6xl font-extrabold text-primary tracking-tighter mt-2 leading-none">$14,842,000</div>
+<div class="flex items-center gap-2 mt-4 text-secondary font-semibold">
+<span class="material-symbols-outlined">trending_up</span>
+<span>+12.4% vs. previous run</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-container-high flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-highest"></div>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-high"></div>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-primary-fixed-dim"></div>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                            Share analysis <span class="material-symbols-outlined text-sm">north_east</span>
+</button>
+</div>
+</div>
+<!-- Secondary Metrics Cards -->
+<div class="lg:col-span-7 grid grid-cols-2 gap-8">
+<!-- Monte Carlo -->
+<div class="bg-surface-container-lowest p-8 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<span class="text-label-sm uppercase tracking-widest text-outline font-bold">Monte Carlo Score</span>
+<div class="font-headline text-5xl font-extrabold text-secondary tracking-tight mt-1">94/100</div>
+<p class="text-xs text-on-surface-variant mt-4 leading-relaxed">High confidence. Your plan withstands 94% of stress-test scenarios including stagflation.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5">
+<span class="material-symbols-outlined text-9xl">shield_with_heart</span>
+</div>
+</div>
+<!-- Total Income -->
+<div class="bg-surface-container-lowest p-8 rounded-xl">
+<span class="text-label-sm uppercase tracking-widest text-outline font-bold">Total Lifetime Income</span>
+<div class="font-headline text-5xl font-extrabold text-primary tracking-tight mt-1">$8.2M</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[68%]"></div>
+</div>
+<span class="text-xs font-bold text-on-surface">68% Passive</span>
+</div>
+</div>
+<!-- Monthly Drawdown -->
+<div class="bg-surface-container-lowest p-8 rounded-xl col-span-2 flex items-center justify-between">
+<div>
+<span class="text-label-sm uppercase tracking-widest text-outline font-bold">Post-Retirement Monthly Drawdown</span>
+<div class="font-headline text-4xl font-extrabold text-on-surface tracking-tight mt-1">$45,000<span class="text-lg text-outline font-medium">/mo</span></div>
+</div>
+<div class="flex gap-4">
+<div class="bg-secondary-fixed p-4 rounded-xl text-center min-w-[100px]">
+<div class="text-on-secondary-fixed text-xs font-bold uppercase">Safe Rate</div>
+<div class="text-on-secondary-fixed font-headline font-bold text-lg">3.8%</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl text-center min-w-[100px]">
+<div class="text-on-surface-variant text-xs font-bold uppercase">Tax Alpha</div>
+<div class="text-on-surface-variant font-headline font-bold text-lg">1.2%</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projected Portfolio Chart Area -->
+<section class="bg-surface-container-lowest rounded-xl p-10 relative">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline font-bold text-2xl text-on-surface">Wealth Velocity Projection</h2>
+<p class="text-on-surface-variant">Asset growth &amp; depletion across the lifecycle</p>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-full">
+<button class="px-6 py-2 bg-white rounded-full text-xs font-bold shadow-sm">Growth View</button>
+<button class="px-6 py-2 text-xs font-bold text-outline">Risk Bands</button>
+</div>
+</div>
+<div class="relative h-[400px] w-full">
+<!-- SVG Area Chart -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1B6D24" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#1B6D24" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#E2E2E2" stroke-width="1" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#E2E2E2" stroke-width="1" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#E2E2E2" stroke-width="1" x1="0" x2="1000" y1="300" y2="300"></line>
+<!-- Main Path -->
+<path d="M0,380 C100,370 200,340 300,300 C400,250 500,180 600,80 C700,50 800,40 900,45 L1000,60 L1000,400 L0,400 Z" fill="url(#chartGradient)"></path>
+<path class="custom-spline" d="M0,380 C100,370 200,340 300,300 C400,250 500,180 600,80 C700,50 800,40 900,45 L1000,60" fill="none" stroke="#1B6D24" stroke-linecap="round" stroke-width="4"></path>
+<!-- Milestone Dots -->
+<circle cx="300" cy="300" fill="#1B6D24" r="6" stroke="white" stroke-width="3"></circle>
+<circle cx="600" cy="80" fill="#000666" r="6" stroke="white" stroke-width="3"></circle>
+</svg>
+<!-- Labels -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between pt-4 text-[10px] font-bold text-outline uppercase tracking-widest">
+<span>Age 35</span>
+<span>Age 45</span>
+<span>Age 55 (Financial Independence)</span>
+<span>Age 65 (Retirement)</span>
+<span>Age 85</span>
+<span>Age 100</span>
+</div>
+<!-- Tooltip Hover Simulation -->
+<div class="absolute left-[58%] top-[10%] glass-panel border border-outline-variant/20 p-4 rounded-lg shadow-xl min-w-[160px]">
+<div class="text-[10px] uppercase font-bold text-outline">Age 65 (Peak)</div>
+<div class="text-lg font-headline font-extrabold text-primary">$18.2M</div>
+<div class="text-[10px] text-secondary font-bold mt-1">Sovereign State Achieved</div>
+</div>
+</div>
+</section>
+<!-- Analysis Cards Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Tax Efficiency -->
+<div class="bg-surface-container-lowest overflow-hidden flex flex-col rounded-xl">
+<div class="bg-surface-container-highest px-6 py-4 flex items-center justify-between">
+<span class="font-headline font-bold text-sm">Tax Efficiency</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="p-8 space-y-4">
+<p class="text-sm leading-relaxed text-on-surface-variant">Your Roth-conversion ladder strategy reduces lifetime taxation by <span class="text-secondary font-bold">22.4%</span> compared to a standard withdrawal model.</p>
+<div class="space-y-2 pt-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Optimization Level</span>
+<span class="text-secondary">Optimal</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inflation Hedge -->
+<div class="bg-surface-container-lowest overflow-hidden flex flex-col rounded-xl">
+<div class="bg-surface-container-highest px-6 py-4 flex items-center justify-between">
+<span class="font-headline font-bold text-sm">Inflation Hedge</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">currency_exchange</span>
+</div>
+<div class="p-8 space-y-4">
+<p class="text-sm leading-relaxed text-on-surface-variant">Portfolio contains <span class="font-bold text-primary">15% hard assets</span> and TIPS, protecting purchasing power against sustained 4% inflation.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-secondary-fixed text-[10px] font-bold rounded-md text-on-secondary-fixed uppercase">Real Estate</span>
+<span class="px-2 py-1 bg-surface-container-high text-[10px] font-bold rounded-md text-outline uppercase">Commodities</span>
+</div>
+</div>
+</div>
+<!-- Legacy Transfer -->
+<div class="bg-surface-container-lowest overflow-hidden flex flex-col rounded-xl">
+<div class="bg-surface-container-highest px-6 py-4 flex items-center justify-between">
+<span class="font-headline font-bold text-sm">Legacy Transfer</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
+</div>
+<div class="p-8 space-y-4">
+<p class="text-sm leading-relaxed text-on-surface-variant">At age 100, your projected estate value of <span class="font-bold text-primary">$6.4M</span> passes through the Sovereign Trust structure with zero probate.</p>
+<button class="w-full py-3 bg-surface-container-low text-primary font-bold text-xs rounded-lg hover:bg-surface-container-high transition-colors">Adjust Beneficiaries</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (Calculations/Actions) -->
+<div class="fixed bottom-10 right-10 flex flex-col gap-4">
+<button class="w-14 h-14 bg-surface-container-lowest text-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform" style="box-shadow: 0 8px 24px rgba(26, 28, 28, 0.12);">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</body></html>

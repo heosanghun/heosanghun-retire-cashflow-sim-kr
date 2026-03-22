@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sovereign Path | Stoic Wealth Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#e2e2e2",
+              "on-primary-container": "#8690ee",
+              "surface-container": "#eeeeee",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002204",
+              "on-surface-variant": "#454652",
+              "primary": "#000666",
+              "surface-container-high": "#e8e8e8",
+              "secondary-container": "#a0f399",
+              "on-tertiary-container": "#e17c5a",
+              "primary-fixed-dim": "#bdc2ff",
+              "on-primary-fixed": "#000767",
+              "tertiary": "#380b00",
+              "on-background": "#1a1c1c",
+              "error": "#ba1a1a",
+              "outline": "#767683",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-tertiary-fixed-variant": "#7b2e12",
+              "secondary-fixed-dim": "#88d982",
+              "surface-container-low": "#f3f3f3",
+              "primary-fixed": "#e0e0ff",
+              "on-secondary-container": "#217128",
+              "inverse-primary": "#bdc2ff",
+              "on-surface": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#390c00",
+              "on-secondary-fixed-variant": "#005312",
+              "background": "#f9f9f9",
+              "secondary-fixed": "#a3f69c",
+              "tertiary-container": "#5c1800",
+              "surface-tint": "#4c56af",
+              "error-container": "#ffdad6",
+              "primary-container": "#1a237e",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "surface-bright": "#f9f9f9",
+              "inverse-surface": "#2f3131",
+              "on-primary-fixed-variant": "#343d96",
+              "outline-variant": "#c6c5d4",
+              "surface": "#f9f9f9",
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-highest": "#e2e2e2",
+              "secondary": "#1b6d24",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+      }
+      .spline-path {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 0;
+      }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body text-on-surface">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-8 gap-y-2 h-screen w-64 fixed left-0 top-0 z-40 bg-[#E8E8E8] dark:bg-slate-950">
+<div class="px-8 mb-12">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<h1 class="text-lg font-black text-[#000666] dark:text-white uppercase tracking-widest">Sovereign Path</h1>
+</div>
+<p class="font-['Manrope'] font-semibold text-xs text-slate-500 uppercase tracking-tighter">Stoic Wealth Architect</p>
+</div>
+<nav class="flex-1">
+<a class="bg-[#FFFFFF] dark:bg-slate-800 text-[#000666] dark:text-blue-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm flex items-center gap-3 transition-transform duration-300 hover:translate-x-1 font-['Manrope'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full flex items-center gap-3 transition-all duration-300 hover:translate-x-1 font-['Manrope'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Input</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full flex items-center gap-3 transition-all duration-300 hover:translate-x-1 font-['Manrope'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span>Result</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-[#F3F3F3] dark:hover:bg-slate-900 ml-4 pl-4 py-3 rounded-l-full flex items-center gap-3 transition-all duration-300 hover:translate-x-1 font-['Manrope'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Portfolio</span>
+</a>
+</nav>
+<div class="px-8 mt-auto">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4 rounded-full font-headline font-bold text-sm tracking-tight transition-all active:scale-95 shadow-lg">
+                New Simulation
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-50 bg-[#FFFFFF] dark:bg-slate-900">
+<div class="flex justify-between items-center h-16 px-8 w-full">
+<div class="flex items-center gap-4">
+<span class="font-['Manrope'] font-bold tracking-tight text-xl text-[#000666] dark:text-white">The Sovereign Path</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8 px-8">
+<a class="text-[#000666] dark:text-blue-300 font-bold border-b-2 border-[#000666] py-5" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] transition-colors duration-200 py-5" href="#">History</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#000666] transition-colors duration-200 py-5" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMl7A_OGQJDxs6E_kwN6-6Zjn3QymB3ne3MiJqBbuCv2qyUn9TvUTVuxWWaIEPFNSp3q--DEd8EBaaSpZ4YqXlx-b9E05VSIZL8vkX8otwr_ufdzu8Vpgy9s5a60gZGg96mmM2FyE6qEsIChoXk7zdJpDlk93J6LDbBvd7ka5FpdNIYsoxDzhAdaZlVv21JSYpkGD7bMmhyl-7cjvpjyM1UUgiNA36Zwr2_4s0GmoJlaCOjTnRgH9OcKwZ8T7YBQyWrxjw0vI8t14"/>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-[#F3F3F3] dark:bg-slate-800 h-[1px] w-full absolute bottom-0"></div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-8 pb-12">
+<div class="mb-10">
+<h2 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-2">Architectural Overview</h2>
+<p class="text-on-surface-variant max-w-2xl">Refining your financial structure through the lens of long-term stability and stoic precision.</p>
+</div>
+<!-- Dashboard Layout (2-Column) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column (Large Stats & Charts) -->
+<div class="lg:col-span-8 space-y-10">
+<!-- Readiness Score Bento Block -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="font-headline text-lg font-bold text-primary mb-1">Readiness Score</h3>
+<p class="text-label text-on-surface-variant text-sm">Path to Financial Independence</p>
+</div>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold rounded-full">OPTIMIZED</span>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-12">
+<!-- Gauge Visual -->
+<div class="relative w-56 h-56 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="112" cy="112" fill="none" r="100" stroke="#eeeeee" stroke-width="12"></circle>
+<circle cx="112" cy="112" fill="none" r="100" stroke="#1B6D24" stroke-dasharray="628" stroke-dashoffset="125.6" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline text-6xl font-extrabold text-primary tracking-tighter">82</span>
+<span class="text-label text-xs uppercase tracking-widest font-bold text-on-surface-variant">Percentile</span>
+</div>
+</div>
+<!-- Detailed Metric Split -->
+<div class="flex-1 grid grid-cols-2 gap-6 w-full">
+<div class="space-y-1">
+<p class="text-label text-xs text-on-surface-variant uppercase tracking-widest font-bold">Safe Withdrawal</p>
+<p class="font-headline text-3xl font-bold text-on-surface">3.8%</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-label text-xs text-on-surface-variant uppercase tracking-widest font-bold">Tax Efficiency</p>
+<p class="font-headline text-3xl font-bold text-on-surface">94%</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[94%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-label text-xs text-on-surface-variant uppercase tracking-widest font-bold">Risk Buffer</p>
+<p class="font-headline text-3xl font-bold text-on-surface">24m</p>
+<p class="text-xs text-secondary font-medium">Cash Reserve High</p>
+</div>
+<div class="space-y-1">
+<p class="text-label text-xs text-on-surface-variant uppercase tracking-widest font-bold">Horizon</p>
+<p class="font-headline text-3xl font-bold text-on-surface">14.2y</p>
+<p class="text-xs text-on-surface-variant">Target Age: 55</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Net Worth Chart Section -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="text-label text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Total Wealth Exposure</p>
+<h3 class="font-headline text-5xl font-extrabold text-primary tracking-tighter">$2,842,500</h3>
+</div>
+<div class="text-right">
+<span class="text-secondary font-bold text-lg">+12.4%</span>
+<p class="text-label text-xs text-on-surface-variant">Vs Last Simulation</p>
+</div>
+</div>
+<!-- Smooth SVG Spline Chart -->
+<div class="w-full h-64 relative bg-surface-container-low/30 rounded-lg overflow-hidden border-b border-surface-container">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<path d="M0,180 C150,170 250,120 400,100 C550,80 750,40 1000,20 L1000,200 L0,200 Z" fill="url(#chartGradient)" opacity="0.1"></path>
+<path class="spline-path" d="M0,180 C150,170 250,120 400,100 C550,80 750,40 1000,20" fill="none" stroke="#1B6D24" stroke-width="4"></path>
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1B6D24"></stop>
+<stop offset="100%" stop-color="#FFFFFF"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none p-4">
+<div class="border-t border-surface-container-high w-full"></div>
+<div class="border-t border-surface-container-high w-full"></div>
+<div class="border-t border-surface-container-high w-full"></div>
+<div class="border-t border-surface-container-high w-full"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-xs text-on-surface-variant font-medium">2020</span>
+<span class="text-xs text-on-surface-variant font-medium">2022</span>
+<span class="text-xs text-on-surface-variant font-medium">Today</span>
+<span class="text-xs text-on-surface-variant font-medium">2028 (Est)</span>
+<span class="text-xs text-on-surface-variant font-medium">2035 (Est)</span>
+</div>
+</div>
+</div>
+<!-- Right Column (Actionable Insights) -->
+<div class="lg:col-span-4 space-y-10">
+<!-- Top Actions Section -->
+<div class="bg-surface-container-high rounded-xl p-8">
+<h3 class="font-headline text-lg font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">bolt</span>
+                            Top Actions
+                        </h3>
+<div class="space-y-4">
+<!-- Action Item -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 group cursor-pointer hover:shadow-md transition-all">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Set up Social Security</h4>
+<p class="text-xs text-on-surface-variant">Optimize claiming strategy</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Action Item -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 group cursor-pointer hover:shadow-md transition-all">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Adjust Risk Level</h4>
+<p class="text-xs text-on-surface-variant">Glidepath rebalancing needed</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Action Item -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 group cursor-pointer hover:shadow-md transition-all opacity-60">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Verify Beneficiaries</h4>
+<p class="text-xs text-on-surface-variant">Annual check complete</p>
+</div>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Recent Insights Section -->
+<div class="space-y-6">
+<h3 class="font-headline text-lg font-bold text-primary px-2 flex items-center gap-2">
+<span class="material-symbols-outlined">menu_book</span>
+                            Recent Insights
+                        </h3>
+<!-- Phase Insight Card -->
+<div class="glass-card rounded-xl p-6 border border-outline-variant/10 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">architecture</span>
+</div>
+<p class="text-label text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-4">Phase 1 Status</p>
+<h4 class="font-headline font-bold text-xl mb-3">Accumulation Mastery</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">Your current savings rate of 34% puts you in the top tier of pathfinders. Maintaining this for 4 more cycles will trigger the 'Pre-Retirement Shift' phase automatically.</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-secondary uppercase tracking-tight">Active Milestone</span>
+</div>
+</div>
+<!-- Data Insight Card -->
+<div class="bg-tertiary-fixed rounded-xl p-6 shadow-sm">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary">priority_high</span>
+<div>
+<h4 class="font-headline font-bold text-sm text-on-tertiary-fixed mb-1">Inflation Hedge Alert</h4>
+<p class="text-xs text-on-tertiary-fixed-variant leading-tight">Current real yields are lagging. Consider shifting 5% of treasury bond allocation to I-Bonds or TIPS to maintain structural integrity.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined">calculate</span>
+</button>
+</body></html>

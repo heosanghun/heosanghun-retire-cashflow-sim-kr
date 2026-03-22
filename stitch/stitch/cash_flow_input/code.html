@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cash Flow Input - The Sovereign Path</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#a0f399",
+              "on-secondary-container": "#217128",
+              "on-secondary-fixed-variant": "#005312",
+              "on-secondary": "#ffffff",
+              "primary-fixed-dim": "#bdc2ff",
+              "on-tertiary-container": "#e17c5a",
+              "tertiary-container": "#5c1800",
+              "on-error": "#ffffff",
+              "on-surface": "#1a1c1c",
+              "on-primary-container": "#8690ee",
+              "tertiary-fixed-dim": "#ffb59d",
+              "surface-dim": "#dadada",
+              "on-primary-fixed": "#000767",
+              "background": "#f9f9f9",
+              "surface-bright": "#f9f9f9",
+              "surface-container-highest": "#e2e2e2",
+              "inverse-surface": "#2f3131",
+              "surface-tint": "#4c56af",
+              "tertiary-fixed": "#ffdbd0",
+              "primary": "#000666",
+              "on-background": "#1a1c1c",
+              "tertiary": "#380b00",
+              "surface-container-low": "#f3f3f3",
+              "inverse-on-surface": "#f1f1f1",
+              "error-container": "#ffdad6",
+              "secondary": "#1b6d24",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#bdc2ff",
+              "secondary-fixed-dim": "#88d982",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#e0e0ff",
+              "on-primary-fixed-variant": "#343d96",
+              "surface-container": "#eeeeee",
+              "on-error-container": "#93000a",
+              "surface": "#f9f9f9",
+              "primary-container": "#1a237e",
+              "on-surface-variant": "#454652",
+              "surface-variant": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#7b2e12",
+              "surface-container-high": "#e8e8e8",
+              "error": "#ba1a1a",
+              "secondary-fixed": "#a3f69c",
+              "on-secondary-fixed": "#002204",
+              "on-tertiary-fixed": "#390c00",
+              "outline-variant": "#c6c5d4",
+              "outline": "#767683"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-slate-50 z-50">
+<div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Professional user portrait in business attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7pK9cVlAA9fjyblZ-MRY7YRd0QGoZOn3n__3jBugeWmiHoWyhR1qcgoJ2ezdtuP5y2AwQlL2KZKja3xKwD7cLNhyuDsXcYmVdv0Xn0b3Nv7_24nVAqHo_g-AK6p1ZQpYN3ltZG2M_SxSY_s30dZFhK05fyE4CF9w_iOhW5_PYe7B3CvbsuRfsZvU7d57_3t2uvdTZFiC8e-Bgl1vo0VwZ2rzgVlXDvy0DzZ1_lQTHxkqvS18PrUNUTkYGzG7n3EIQeBwT3sMaPIU"/>
+</div>
+<span class="text-2xl font-extrabold tracking-tighter text-indigo-950">The Sovereign Path</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-200/50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pb-32">
+<div class="max-w-4xl mx-auto px-6 py-8">
+<!-- Screen Header -->
+<div class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Financial Flow</h1>
+<p class="text-on-surface-variant text-lg">Define your monthly architecture. Precision leads to clarity.</p>
+</div>
+<!-- Tab Switcher -->
+<div class="flex p-1 bg-surface-container-high rounded-xl mb-8 w-fit">
+<button class="px-8 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm">Incomes</button>
+<button class="px-8 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface">Expenses</button>
+</div>
+<!-- Bento Input Section: Incomes -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Main Income List -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl p-8 space-y-8">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-xl font-bold tracking-tight">Income Streams</h2>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold rounded-full uppercase tracking-wider">Active</span>
+</div>
+<!-- Input Group: Social Security -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Social Security</p>
+<p class="text-xs text-on-surface-variant">Monthly federal benefit</p>
+</div>
+</div>
+<div class="relative w-full md:w-48">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-8 pr-4 text-right font-bold text-primary focus:ring-2 focus:ring-primary/20" type="number" value="2450"/>
+</div>
+</div>
+<!-- Input Group: Pension -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Pension</p>
+<p class="text-xs text-on-surface-variant">Fixed retirement income</p>
+</div>
+</div>
+<div class="relative w-full md:w-48">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-8 pr-4 text-right font-bold text-primary focus:ring-2 focus:ring-primary/20" type="number" value="3800"/>
+</div>
+</div>
+<!-- Input Group: Investment Drawdown -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Investment Drawdown</p>
+<p class="text-xs text-on-surface-variant">4% Rule withdrawal</p>
+</div>
+</div>
+<div class="relative w-full md:w-48">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-8 pr-4 text-right font-bold text-primary focus:ring-2 focus:ring-primary/20" type="number" value="5200"/>
+</div>
+</div>
+</div>
+<!-- Secondary Summary Card -->
+<div class="bg-primary-container rounded-xl p-8 text-white flex flex-col justify-between aspect-square md:aspect-auto">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-primary-container">Total Gross</span>
+<h3 class="text-5xl font-extrabold mt-2">$11,450</h3>
+</div>
+<div class="mt-4 p-4 bg-white/10 rounded-xl backdrop-blur-md">
+<p class="text-sm text-indigo-200">Stability Rating</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-2 w-full bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[85%]"></div>
+</div>
+<span class="text-xs font-bold">85%</span>
+</div>
+</div>
+</div>
+<!-- Guidance Card -->
+<div class="bg-surface-container-highest rounded-xl p-8 flex flex-col justify-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" data-icon="lightbulb">lightbulb</span>
+<h4 class="text-lg font-bold mb-2">Architect's Tip</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Adjust your investment drawdown based on market volatility. A lower rate during lean years preserves your principal for the long horizon.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Persistent Net Cash Flow Footer -->
+<div class="fixed bottom-[88px] left-0 w-full z-40 bg-surface/80 backdrop-blur-md border-t border-outline-variant/10">
+<div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Net Monthly Cash Flow</span>
+<span class="text-2xl font-black text-secondary">+$4,230.00</span>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all transform active:scale-95">
+                Calculate Horizon
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-8px_24px_rgba(26,28,28,0.06)] border-t border-slate-100">
+<a class="flex flex-col items-center justify-center text-slate-400 px-4 py-2 hover:text-indigo-900 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-700 bg-emerald-50 rounded-xl px-4 py-2 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Input</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-4 py-2 hover:text-indigo-900 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Result</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-4 py-2 hover:text-indigo-900 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Portfolio</span>
+</a>
+</nav>
+</body></html>
